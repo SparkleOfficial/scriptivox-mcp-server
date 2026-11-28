@@ -96,7 +96,7 @@ export function createServer(): McpServer {
 
   server.tool(
     "get_product_info",
-    "Get information about Scriptivox capabilities: transcription, audio tools, video tools, subtitle tools, meeting bot, or API. No API key required.",
+    "Get information about Scriptivox capabilities: transcription, subtitle tools, meeting bot, or API. No API key required.",
     {
       topic: z
         .enum([

@@ -74,7 +74,7 @@ SCRIPTIVOX_API_KEY=sk_live_YOUR_KEY npx -y @scriptivox/mcp-server
 |------|-------------|
 | `get_supported_languages` | List all 119 supported transcription languages with ISO codes |
 | `get_pricing` | View plans, API pricing, and per-file limits |
-| `get_product_info` | Learn about Scriptivox features (`transcription`, `audio-tools`, `video-tools`, `subtitle-tools`, `meeting-bot`, `api`, `all`) |
+| `get_product_info` | Learn about Scriptivox features (`transcription`, `subtitle-tools`, `meeting-bot`, `api`, `all`) |
 | `get_api_docs` | API documentation sections (`quickstart`, `transcribe`, `result`, `list`, `cancel`, `delete`, `upload`, `balance`, `webhooks`, `errors`, `all`) |
 
 ### Transcription tools (API key required)

@@ -20,45 +20,24 @@ medical dictation, lecture notes.
 
 Get started: https://scriptivox.com`,
 
-  "audio-tools": `Audio Tools
+  // Retired 27 Nov 2026: Scriptivox's free converters, trimmers and joiners (the "audio-tools" and "video-tools"
+  // topics, and the free subtitle tools at scriptivox.com/tools) are off. Both topics stay accepted and answer
+  // RETIRED_TOOLS below, as the hosted server does (scriptivox repo, src/lib/mcp/handlers.ts); "all" leaves them out.
+  // Their old text is in this repo's history (commit d99f76c).
+
+  "subtitle-tools": `Subtitles
 ==================================================
-Scriptivox provides a suite of browser-based audio processing tools:
+Every completed transcription can be exported as SRT or WebVTT
+subtitles, with configurable segmentation:
 
-  Audio Converter — Convert between 13+ formats
-    MP3, WAV, FLAC, M4A, OGG, OPUS, AAC, AIFF, CAF, ALAC, WMA, WebM, 3GP
+  - Max words, max characters and max duration per caption
+  - Sentence-aware breaks
+  - Speaker prefixes
 
-  Audio Trimmer — Cut and trim audio with visual waveform editor
-    Precision start/end selection, fade in/out, preview before export
+Export from the transcript on the website, with the API
+(GET /v1/transcribe/{id}?format=srt|vtt), or with export_transcript.
 
-  Audio Joiner — Merge multiple audio files
-    Combine files seamlessly with crossfade support
-
-All tools are free to use at: https://scriptivox.com/tools`,
-
-  "video-tools": `Video Tools
-==================================================
-  Video Converter — Convert between video formats
-    MP4, MOV, MKV, WebM, AVI, WMV, VOB, and more
-
-  Video to Audio — Extract audio track from any video file
-
-All tools are free to use at: https://scriptivox.com/tools`,
-
-  "subtitle-tools": `Subtitle Tools
-==================================================
-  Subtitle Editor — Visual timeline editor for subtitle files
-    Edit timing, text, and styling with real-time preview
-    Supports SRT, VTT, ASS, SSA formats
-
-  Subtitle Converter — Convert between subtitle formats
-    SRT ↔ VTT ↔ ASS ↔ SSA
-
-  Subtitle Time Shift — Adjust all timestamps by an offset
-    Fix sync issues with a single operation
-
-  Subtitle Translator — Translate subtitles to other languages
-
-All tools are free to use at: https://scriptivox.com/tools`,
+Get started: https://scriptivox.com`,
 
   "meeting-bot": `Meeting Bot
 ==================================================
@@ -114,7 +93,16 @@ RESTful API for programmatic transcription at scale.
   Dashboard:      https://platform.scriptivox.com`,
 };
 
+/** The answer for the retired topics: the free tools were retired on 27 Nov 2026. */
+const RETIRED_TOOLS =
+  "Scriptivox's free audio and video converters, trimmers and joiners were retired in November 2026. Scriptivox transcribes audio and video: see the transcription topic.";
+const RETIRED_TOPICS = new Set(["audio-tools", "video-tools"]);
+
 export function getProductInfoText(topic?: string): string {
+  if (topic && RETIRED_TOPICS.has(topic)) {
+    return RETIRED_TOOLS;
+  }
+
   if (topic && TOPICS[topic]) {
     return TOPICS[topic];
   }
